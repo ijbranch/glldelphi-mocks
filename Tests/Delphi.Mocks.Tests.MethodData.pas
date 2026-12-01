@@ -69,6 +69,11 @@ type
     /// EMockSetupException.</summary>
     [Test]
     procedure AllowRedefineBehaviorDefinitions_IsFalse_ExceptionIsThrown_WhenRedefining;
+    /// <summary>Proves that, with redefinition not allowed, defining Exactly again raises EMockException, and (under
+    /// the per-test leak check) that the refused expectation is freed: it was passed as a const interface parameter,
+    /// took no reference, and leaked when the raise left it unstored.</summary>
+    [Test]
+    procedure AllowRedefineBehaviorDefinitions_IsFalse_ExpectationRedefined_Raises;
     /// <summary>Proves WillReturnWhen for different arguments are separate definitions: no exception, and each
     /// returns its own value.</summary>
     [Test]
@@ -217,6 +222,19 @@ begin
   begin
     methodData.WillReturnWhen(TArray<TValue>.Create(someValue1), someValue2, nil);
   end, EMockSetupException);
+end;
+
+procedure TTestMethodData.AllowRedefineBehaviorDefinitions_IsFalse_ExpectationRedefined_Raises;
+var
+  methodData  : IMethodData;
+begin
+  methodData := TMethodData.Create('x', 'x', TSetupMethodDataParameters.Create(FALSE, FALSE, FALSE));
+  methodData.Exactly(1);
+
+  Assert.WillRaise(procedure
+  begin
+    methodData.Exactly(2);
+  end, EMockException);
 end;
 
 procedure TTestMethodData.AllowRedefineBehaviorDefinitions_IsFalse_NoExceptionIsThrown_WhenAddingNormal;

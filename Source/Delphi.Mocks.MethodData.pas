@@ -139,13 +139,13 @@ type
     /// <param name="expectation">The new expectation.</param>
     /// <param name="description">How the expectation is named in the "already defines" message.</param>
     /// <exception cref="EMockException">existing is assigned and redefinition is not allowed.</exception>
-    procedure AddExpectation(const existing, expectation : IExpectation; const description : string);
+    procedure AddExpectation(const existing : IExpectation; expectation : IExpectation; const description : string);
     /// <summary>Adds a behaviour, replacing or refusing an existing one.</summary>
     /// <param name="existing">The behaviour the new one redefines, or nil.</param>
     /// <param name="behavior">The new behaviour.</param>
     /// <param name="description">How the behaviour is named in the "already defines" message.</param>
     /// <exception cref="EMockSetupException">existing is assigned and redefinition is not allowed.</exception>
-    procedure AddBehavior(const existing, behavior : IBehavior; const description : string);
+    procedure AddBehavior(const existing : IBehavior; behavior : IBehavior; const description : string);
   protected
 
     //Behaviors
@@ -431,8 +431,10 @@ begin
     Result := nil;
 end;
 
-procedure TMethodData.AddExpectation(const existing, expectation: IExpectation; const description: string);
+procedure TMethodData.AddExpectation(const existing: IExpectation; expectation: IExpectation; const description: string);
 begin
+  //expectation is a value parameter: callers pass a newly created object, and a const parameter took no reference,
+  //so the raise below left it with none and it leaked
   if (existing <> nil) and (not FSetupParameters.AllowRedefineBehaviorDefinitions) then
     raise EMockException.Create(Format('[%s] already defines Expectation %s for method [%s]', [FTypeName, description, FMethodName]));
 
@@ -442,8 +444,9 @@ begin
   FExpectations.Add(expectation);
 end;
 
-procedure TMethodData.AddBehavior(const existing, behavior: IBehavior; const description: string);
+procedure TMethodData.AddBehavior(const existing: IBehavior; behavior: IBehavior; const description: string);
 begin
+  //behavior is a value parameter, for the reason given in AddExpectation
   if (existing <> nil) and (not FSetupParameters.AllowRedefineBehaviorDefinitions) then
     raise EMockSetupException.Create(Format('[%s] already defines %s for method [%s]', [FTypeName, description, FMethodName]));
 

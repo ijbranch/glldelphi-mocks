@@ -619,7 +619,7 @@ begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.AfterWhen;
   FBeforeAfterMethodName := AMethodName;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.AtLeast(const AMethodName: string; const times: Cardinal);
@@ -636,7 +636,7 @@ begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.AtLeastWhen;
   FTimes := times;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.AtLeastOnce(const AMethodName: string);
@@ -653,7 +653,7 @@ begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.AtLeastOnceWhen;
   FTimes := 1;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.AtMost(const AMethodName: string; const times: Cardinal);
@@ -670,7 +670,7 @@ begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.AtMostWhen;
   FTimes := times;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.Before(const AMethodName, ABeforeMethodName: string);
@@ -686,7 +686,7 @@ begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.BeforeWhen;
   FBeforeAfterMethodName := AMethodName;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.CheckNoPendingSetup;
@@ -803,7 +803,7 @@ begin
   FNextExpectation := TExpectationType.BetweenWhen;
   FBetween[0] := a;
   FBetween[1] := b;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 
 end;
 
@@ -1060,7 +1060,7 @@ begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.ExactlyWhen;
   FTimes := times;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 function TProxy<T>.Expect: IExpect<T>;
@@ -1161,14 +1161,14 @@ function TProxy<T>.Never: IWhen<T>;
 begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.NeverWhen;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 function TProxy<T>.Once: IWhen<T>;
 begin
   BeginSetup(TSetupMode.Expectation);
   FNextExpectation := TExpectationType.OnceWhen;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.Once(const AMethodName: string);
@@ -1341,7 +1341,7 @@ begin
   BeginSetup(TSetupMode.Behavior);
   FNextBehavior := TBehaviorType.WillExecuteWhen;
   FNextFunc := func;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.WillExecute(const AMethodName: string; const func: TExecuteFunc);
@@ -1363,7 +1363,7 @@ begin
   FNextBehavior := TBehaviorType.WillRaiseAlways;
   FExceptClass := exceptionClass;
   FExceptionMessage := message;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.WillRaise(const AMethodName: string; const exceptionClass: ExceptClass;const message : string);
@@ -1388,7 +1388,7 @@ begin
   FNextBehavior := TBehaviorType.WillRaise;
   FExceptClass := exceptionClass;
   FExceptionMessage := message;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 function TProxy<T>.WillReturn(const value: TValue): IWhen<T>;
@@ -1396,7 +1396,7 @@ begin
   BeginSetup(TSetupMode.Behavior);
   FReturnValue := value;
   FNextBehavior := TBehaviorType.WillReturn;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 function TProxy<T>.WillReturn(const value: TValue; const AllowNil: Boolean): IWhen<T>;
@@ -1405,7 +1405,7 @@ begin
   FReturnValue := value;
   FReturnValueNilAllowed := AllowNil;
   FNextBehavior := TBehaviorType.WillReturn;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 procedure TProxy<T>.WillReturnDefault(const AMethodName : string; const value : TValue);
@@ -1424,7 +1424,7 @@ begin
   FReturnValue := TValue.From<Pointer>(nil);
   FReturnValueNilAllowed := True;
   FNextBehavior := TBehaviorType.WillReturn;
-  result := TWhen<T>.Create(Self.Proxy);
+  result := TWhen<T>.Create(Self.Proxy, Self);
 end;
 
 function TProxy<T>._Release: Integer;

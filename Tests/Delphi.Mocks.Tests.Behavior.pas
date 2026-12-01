@@ -28,6 +28,10 @@ type
     /// <summary>Creates the RTTI context.</summary>
     [Setup]
     procedure SetUp;
+    /// <summary>Releases the RTTI context: its pool token would otherwise outlive the test, and the per-test leak
+    /// check charges whatever the fixture still holds to the test that filled it.</summary>
+    [TearDown]
+    procedure TearDown;
   published
     /// <summary>Proves a WillReturnWhen behaviour matches a call whose arguments equal the ones it was defined
     /// with, so the defined value is returned for exactly those arguments.</summary>
@@ -96,6 +100,11 @@ uses
 procedure TTestBehaviors.SetUp;
 begin
   FContext := TRttiContext.Create;
+end;
+
+procedure TTestBehaviors.TearDown;
+begin
+  FContext.Free;
 end;
 
 procedure TTestBehaviors.Test_WillExecute;
