@@ -131,8 +131,8 @@
         <VerInfo_MajorVer>0</VerInfo_MajorVer>
         <VerInfo_MinorVer>3</VerInfo_MinorVer>
         <VerInfo_Release>2</VerInfo_Release>
-        <VerInfo_Build>0</VerInfo_Build>
-        <VerInfo_Keys>CompanyName=GITLAK Software;FileDescription=Delphi Mocks demonstration;FileVersion=0.3.2.0;InternalName=;LegalCopyright=Apache License 2.0;LegalTrademarks=;OriginalFilename=;ProductName=Delphi Mocks;ProductVersion=0.3.2.0;Comments=</VerInfo_Keys>
+        <VerInfo_Build>1</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=GITLAK Software;FileDescription=Delphi Mocks demonstration;FileVersion=0.3.2.1;InternalName=;LegalCopyright=Apache License 2.0;LegalTrademarks=;OriginalFilename=;ProductName=Delphi Mocks;ProductVersion=0.3.2.1;Comments=</VerInfo_Keys>
         <VerInfo_AutoIncVersion>true</VerInfo_AutoIncVersion>
     </PropertyGroup>
     <ItemGroup>
