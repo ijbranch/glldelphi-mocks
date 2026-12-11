@@ -39,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   test name: the three new tests and nothing else.
 
 ### Fixed
+- (2026-12-11) **Build number never moved in some modes: their `Cfg_N_<Platform>` group was missing** — `Delphi.Mocks.Tests.dproj`.  `VerInfo_AutoIncVersion` was on for these modes, but `IncrementBuildNumber` writes `VerInfo_Build` only into the configuration-and-platform group, so the number stayed put.  Added the group ( the IDE's mapping and settings pair, seeded with the mode's effective version fields, so the version resource is unchanged ); built, the number now moves.  Found by `build_project`'s build-number check ( GITLAKMCP 2.37.36 ).
 
 - (2026-12-01) **`Test_WillReturnBehavior_Match` flagged the RTTI pool token its fixture still held** — `Delphi.Mocks.Tests.Behavior.pas`.  `FContext` (a `TRttiContext`) was created in `SetUp` and never freed, so the per-test leak check charged its 32-byte pool token to whichever test ran first.  A new `[TearDown]` frees it.
 - (2026-11-21) **`Test_CompareValue_InterfaceNotEquals_AddressesFarApart` reported its Win32 skip as a pass** — `Tests/Delphi.Mocks.Tests.Utils.pas`.  `Assert.Pass` became `Assert.Ignore`, so a Win32 run shows the test compared nothing.
